@@ -11,7 +11,9 @@ load_dotenv()
 # CONFIG
 # ======================
 
-COMPANY_MODEL = os.getenv("OPENAI_MODEL_WEB_SEARCH", "gpt-5-mini")
+COMPANY_MODEL = os.getenv("OPENAI_MODEL_WEB_SEARCH", "gpt-6.1-terra")
+# Reasoning effort controls cost (reasoning tokens are billed as output). Try "low" first.
+COMPANY_REASONING_EFFORT = os.getenv("OPENAI_REASONING_EFFORT", "low")
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 # ======================
@@ -337,6 +339,7 @@ def discover_companies(topic, pk, sk):
         model=COMPANY_MODEL,
         input=prompt,
         tools=[{"type": "web_search"}],
+        reasoning={"effort": COMPANY_REASONING_EFFORT},
     )
 
     result = response.output_text
